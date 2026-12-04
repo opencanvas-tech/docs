@@ -1,0 +1,657 @@
+{
+  "note": "Snapshot of the tools and permissions the Partner+ MCP server offers, exported from its agent catalogue.",
+  "scopes": {
+    "workspaces:read": "See which workspaces this connection may act in",
+    "products:read": "Read your product catalogue",
+    "products:write": "Add products to your catalogue",
+    "partnerships:read": "See your partner companies, their invitations, and which of them sell what",
+    "partnerships:write": "Invite partner companies, and choose which of them may sell a product",
+    "customers:read": "Read the customers you work and the people at them",
+    "customers:write": "Record customers and the people at them",
+    "deals:read": "Read registered deals",
+    "deals:write": "Register deals, change them, and approve or reject the ones awaiting review",
+    "quotes:read": "Read quotes",
+    "quotes:write": "Raise quotes, submit them, and approve or reject the ones awaiting review",
+    "incentives:read": "Read your incentive programs",
+    "incentives:write": "Create incentive programs and publish them to partners"
+  },
+  "tools": [
+    {
+      "name": "check_sku",
+      "capacity": "vendor",
+      "scopes": [
+        "products:read"
+      ],
+      "title": "Ask whether a sku is free",
+      "titles": {
+        "vendor": "Ask whether a sku is free"
+      }
+    },
+    {
+      "name": "list_product_categories",
+      "capacity": "vendor",
+      "scopes": [
+        "products:read"
+      ],
+      "title": "List the catalogue's categories",
+      "titles": {
+        "vendor": "List the catalogue's categories"
+      }
+    },
+    {
+      "name": "create_product_category",
+      "capacity": "vendor",
+      "scopes": [
+        "products:write"
+      ],
+      "title": "Add a category",
+      "titles": {
+        "vendor": "Add a category"
+      }
+    },
+    {
+      "name": "list_products",
+      "capacity": "any",
+      "scopes": [
+        "products:read"
+      ],
+      "title": "List the workspace's products",
+      "titles": {
+        "vendor": "List the workspace's products",
+        "partner": "List what this organization may sell"
+      }
+    },
+    {
+      "name": "add_product",
+      "capacity": "vendor",
+      "scopes": [
+        "products:write"
+      ],
+      "title": "Add a product",
+      "titles": {
+        "vendor": "Add a product"
+      }
+    },
+    {
+      "name": "get_product",
+      "capacity": "any",
+      "scopes": [
+        "products:read"
+      ],
+      "title": "Read one product",
+      "titles": {
+        "vendor": "Read one product",
+        "partner": "Read one product"
+      }
+    },
+    {
+      "name": "list_product_versions",
+      "capacity": "any",
+      "scopes": [
+        "products:read"
+      ],
+      "title": "List a product's versions",
+      "titles": {
+        "vendor": "List a product's versions",
+        "partner": "List the versions this organization may sell"
+      }
+    },
+    {
+      "name": "list_product_assignments",
+      "capacity": "vendor",
+      "scopes": [
+        "products:read",
+        "partnerships:read"
+      ],
+      "title": "List who may sell a product",
+      "titles": {
+        "vendor": "List who may sell a product"
+      }
+    },
+    {
+      "name": "assign_product",
+      "capacity": "vendor",
+      "scopes": [
+        "products:read",
+        "partnerships:read",
+        "partnerships:write"
+      ],
+      "title": "Let partner organizations sell a product",
+      "titles": {
+        "vendor": "Let partner organizations sell a product"
+      }
+    },
+    {
+      "name": "list_rejection_reasons",
+      "capacity": "vendor",
+      "scopes": [
+        "deals:read"
+      ],
+      "title": "List the workspace's rejection reasons",
+      "titles": {
+        "vendor": "List the workspace's rejection reasons"
+      }
+    },
+    {
+      "name": "list_customers",
+      "capacity": "any",
+      "scopes": [
+        "customers:read"
+      ],
+      "title": "List every customer in this workspace",
+      "titles": {
+        "vendor": "List every customer in this workspace",
+        "partner": "List the customers this organization works"
+      }
+    },
+    {
+      "name": "record_customers",
+      "capacity": "any",
+      "scopes": [
+        "customers:read",
+        "customers:write"
+      ],
+      "title": "Record customers and their contacts, as the vendor",
+      "titles": {
+        "vendor": "Record customers and their contacts, as the vendor",
+        "partner": "Record customers and their contacts"
+      }
+    },
+    {
+      "name": "update_customers",
+      "capacity": "any",
+      "scopes": [
+        "customers:read",
+        "customers:write"
+      ],
+      "title": "Correct customers in the workspace",
+      "titles": {
+        "vendor": "Correct customers in the workspace",
+        "partner": "Change customer details, or make a change request where others work the customer"
+      }
+    },
+    {
+      "name": "record_customer_contacts",
+      "capacity": "any",
+      "scopes": [
+        "customers:read",
+        "customers:write"
+      ],
+      "title": "Record contacts at customers, as the vendor",
+      "titles": {
+        "vendor": "Record contacts at customers, as the vendor",
+        "partner": "Record contacts at customers this organization works"
+      }
+    },
+    {
+      "name": "update_customer_contacts",
+      "capacity": "any",
+      "scopes": [
+        "customers:read",
+        "customers:write"
+      ],
+      "title": "Change the vendor's own contacts",
+      "titles": {
+        "vendor": "Change the vendor's own contacts",
+        "partner": "Change contacts this organization recorded"
+      }
+    },
+    {
+      "name": "delete_customer_contacts",
+      "capacity": "any",
+      "scopes": [
+        "customers:read",
+        "customers:write"
+      ],
+      "title": "Delete the vendor's own contacts",
+      "titles": {
+        "vendor": "Delete the vendor's own contacts",
+        "partner": "Delete contacts this organization recorded"
+      }
+    },
+    {
+      "name": "list_customer_change_requests",
+      "capacity": "any",
+      "scopes": [
+        "customers:read"
+      ],
+      "title": "List partners' change requests",
+      "titles": {
+        "vendor": "List partners' change requests",
+        "partner": "List this organization's change requests"
+      }
+    },
+    {
+      "name": "get_customer_change_request",
+      "capacity": "any",
+      "scopes": [
+        "customers:read"
+      ],
+      "title": "Get one partner's change request",
+      "titles": {
+        "vendor": "Get one partner's change request",
+        "partner": "Get one of this organization's change requests"
+      }
+    },
+    {
+      "name": "decide_customer_change_request",
+      "capacity": "vendor",
+      "scopes": [
+        "customers:read",
+        "customers:write"
+      ],
+      "title": "Approve or reject a partner's change request",
+      "titles": {
+        "vendor": "Approve or reject a partner's change request"
+      }
+    },
+    {
+      "name": "get_customer",
+      "capacity": "any",
+      "scopes": [
+        "customers:read"
+      ],
+      "title": "Read one customer in this workspace",
+      "titles": {
+        "vendor": "Read one customer in this workspace",
+        "partner": "Read one customer this organization works"
+      }
+    },
+    {
+      "name": "list_deals",
+      "capacity": "any",
+      "scopes": [
+        "deals:read"
+      ],
+      "title": "List every partner's deals in this workspace",
+      "titles": {
+        "vendor": "List every partner's deals in this workspace",
+        "partner": "List this organization's deals"
+      }
+    },
+    {
+      "name": "get_deal",
+      "capacity": "any",
+      "scopes": [
+        "deals:read"
+      ],
+      "title": "Read one deal",
+      "titles": {
+        "vendor": "Read one deal",
+        "partner": "Read one of this organization's deals"
+      }
+    },
+    {
+      "name": "review_deal",
+      "capacity": "vendor",
+      "scopes": [
+        "deals:read",
+        "deals:write"
+      ],
+      "title": "Approve or reject a submitted deal",
+      "titles": {
+        "vendor": "Approve or reject a submitted deal"
+      }
+    },
+    {
+      "name": "confirm_deal_close",
+      "capacity": "vendor",
+      "scopes": [
+        "deals:read",
+        "deals:write"
+      ],
+      "title": "Confirm a partner's close won",
+      "titles": {
+        "vendor": "Confirm a partner's close won"
+      }
+    },
+    {
+      "name": "return_deal_close",
+      "capacity": "vendor",
+      "scopes": [
+        "deals:read",
+        "deals:write"
+      ],
+      "title": "Return a partner's close won open",
+      "titles": {
+        "vendor": "Return a partner's close won open"
+      }
+    },
+    {
+      "name": "lose_deal_close",
+      "capacity": "vendor",
+      "scopes": [
+        "deals:read",
+        "deals:write"
+      ],
+      "title": "Turn down a partner's close won, and mark the deal lost",
+      "titles": {
+        "vendor": "Turn down a partner's close won, and mark the deal lost"
+      }
+    },
+    {
+      "name": "list_quotes",
+      "capacity": "any",
+      "scopes": [
+        "quotes:read"
+      ],
+      "title": "List every partner's quotes in this workspace",
+      "titles": {
+        "vendor": "List every partner's quotes in this workspace",
+        "partner": "List this organization's quotes"
+      }
+    },
+    {
+      "name": "get_quote",
+      "capacity": "any",
+      "scopes": [
+        "quotes:read"
+      ],
+      "title": "Read one quote",
+      "titles": {
+        "vendor": "Read one quote",
+        "partner": "Read one quote"
+      }
+    },
+    {
+      "name": "review_quote",
+      "capacity": "vendor",
+      "scopes": [
+        "quotes:read",
+        "quotes:write"
+      ],
+      "title": "Approve or reject a submitted quote",
+      "titles": {
+        "vendor": "Approve or reject a submitted quote"
+      }
+    },
+    {
+      "name": "list_partnerships",
+      "capacity": "vendor",
+      "scopes": [
+        "partnerships:read"
+      ],
+      "title": "List this workspace's partner companies",
+      "titles": {
+        "vendor": "List this workspace's partner companies"
+      }
+    },
+    {
+      "name": "list_partner_invitations",
+      "capacity": "vendor",
+      "scopes": [
+        "partnerships:read"
+      ],
+      "title": "List partner invitations",
+      "titles": {
+        "vendor": "List partner invitations"
+      }
+    },
+    {
+      "name": "invite_partner",
+      "capacity": "vendor",
+      "scopes": [
+        "partnerships:write"
+      ],
+      "title": "Invite a partner company",
+      "titles": {
+        "vendor": "Invite a partner company"
+      }
+    },
+    {
+      "name": "list_incentive_programs",
+      "capacity": "vendor",
+      "scopes": [
+        "incentives:read"
+      ],
+      "title": "List incentive programs",
+      "titles": {
+        "vendor": "List incentive programs"
+      }
+    },
+    {
+      "name": "create_incentive_program",
+      "capacity": "vendor",
+      "scopes": [
+        "incentives:write"
+      ],
+      "title": "Create an incentive program",
+      "titles": {
+        "vendor": "Create an incentive program"
+      }
+    },
+    {
+      "name": "get_incentive_program",
+      "capacity": "vendor",
+      "scopes": [
+        "incentives:read"
+      ],
+      "title": "Read one program",
+      "titles": {
+        "vendor": "Read one program"
+      }
+    },
+    {
+      "name": "publish_incentive_program",
+      "capacity": "vendor",
+      "scopes": [
+        "incentives:write"
+      ],
+      "title": "Publish a program",
+      "titles": {
+        "vendor": "Publish a program"
+      }
+    },
+    {
+      "name": "withdraw_customer_change_request",
+      "capacity": "partner",
+      "scopes": [
+        "customers:read",
+        "customers:write"
+      ],
+      "title": "Withdraw a change request",
+      "titles": {
+        "partner": "Withdraw a change request"
+      }
+    },
+    {
+      "name": "register_deal",
+      "capacity": "partner",
+      "scopes": [
+        "products:read",
+        "deals:write"
+      ],
+      "title": "Register a deal",
+      "titles": {
+        "partner": "Register a deal"
+      }
+    },
+    {
+      "name": "change_deal",
+      "capacity": "partner",
+      "scopes": [
+        "deals:read",
+        "deals:write"
+      ],
+      "title": "Change one of this organization's deals",
+      "titles": {
+        "partner": "Change one of this organization's deals"
+      }
+    },
+    {
+      "name": "add_deal_contact",
+      "capacity": "partner",
+      "scopes": [
+        "deals:write"
+      ],
+      "title": "Add somebody at the customer to the deal",
+      "titles": {
+        "partner": "Add somebody at the customer to the deal"
+      }
+    },
+    {
+      "name": "record_deal_customer",
+      "capacity": "partner",
+      "scopes": [
+        "deals:write"
+      ],
+      "title": "Record a deal's customer",
+      "titles": {
+        "partner": "Record a deal's customer"
+      }
+    },
+    {
+      "name": "close_deal_won",
+      "capacity": "partner",
+      "scopes": [
+        "deals:read",
+        "deals:write"
+      ],
+      "title": "Close one of this organization's deals as won",
+      "titles": {
+        "partner": "Close one of this organization's deals as won"
+      }
+    },
+    {
+      "name": "withdraw_deal_close",
+      "capacity": "partner",
+      "scopes": [
+        "deals:read",
+        "deals:write"
+      ],
+      "title": "Withdraw this organization's close won while it waits on the vendor",
+      "titles": {
+        "partner": "Withdraw this organization's close won while it waits on the vendor"
+      }
+    },
+    {
+      "name": "withdraw_deal",
+      "capacity": "partner",
+      "scopes": [
+        "deals:read",
+        "deals:write"
+      ],
+      "title": "Withdraw one of this organization's deals that nothing commits against",
+      "titles": {
+        "partner": "Withdraw one of this organization's deals that nothing commits against"
+      }
+    },
+    {
+      "name": "check_signer_addresses",
+      "capacity": "partner",
+      "scopes": [
+        "quotes:read"
+      ],
+      "title": "Check signers' email addresses for earlier bounces",
+      "titles": {
+        "partner": "Check signers' email addresses for earlier bounces"
+      }
+    },
+    {
+      "name": "create_quote",
+      "capacity": "partner",
+      "scopes": [
+        "deals:read",
+        "quotes:write"
+      ],
+      "title": "Raise a quote on a deal",
+      "titles": {
+        "partner": "Raise a quote on a deal"
+      }
+    },
+    {
+      "name": "submit_quote",
+      "capacity": "partner",
+      "scopes": [
+        "quotes:write"
+      ],
+      "title": "Submit a quote for review",
+      "titles": {
+        "partner": "Submit a quote for review"
+      }
+    },
+    {
+      "name": "commit_quote",
+      "capacity": "partner",
+      "scopes": [
+        "quotes:read",
+        "quotes:write"
+      ],
+      "title": "Accept an approved quote",
+      "titles": {
+        "partner": "Accept an approved quote"
+      }
+    },
+    {
+      "name": "send_quote_for_signature",
+      "capacity": "partner",
+      "scopes": [
+        "quotes:read",
+        "quotes:write"
+      ],
+      "title": "Send an approved quote to be signed",
+      "titles": {
+        "partner": "Send an approved quote to be signed"
+      }
+    },
+    {
+      "name": "cancel_signature_request",
+      "capacity": "partner",
+      "scopes": [
+        "quotes:read",
+        "quotes:write"
+      ],
+      "title": "Cancel a quote's signature request",
+      "titles": {
+        "partner": "Cancel a quote's signature request"
+      }
+    },
+    {
+      "name": "correct_signature_signer",
+      "capacity": "partner",
+      "scopes": [
+        "quotes:read",
+        "quotes:write"
+      ],
+      "title": "Correct a signer's email address",
+      "titles": {
+        "partner": "Correct a signer's email address"
+      }
+    },
+    {
+      "name": "recheck_signature_request",
+      "capacity": "partner",
+      "scopes": [
+        "quotes:read",
+        "quotes:write"
+      ],
+      "title": "Check a quote's signature request now",
+      "titles": {
+        "partner": "Check a quote's signature request now"
+      }
+    },
+    {
+      "name": "change_quote_signers",
+      "capacity": "partner",
+      "scopes": [
+        "quotes:read",
+        "quotes:write"
+      ],
+      "title": "Change who signs an approved quote",
+      "titles": {
+        "partner": "Change who signs an approved quote"
+      }
+    },
+    {
+      "name": "list_workspaces",
+      "capacity": "any",
+      "scopes": [
+        "workspaces:read"
+      ],
+      "title": "List every way this account can act",
+      "titles": {
+        "account": "List every way this account can act"
+      }
+    }
+  ]
+}
