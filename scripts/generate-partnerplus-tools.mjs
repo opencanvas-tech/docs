@@ -37,20 +37,20 @@ const CONSEQUENTIAL = [
     ["invite_partner", "Creates an invitation for a partner company and schedules its email."],
     ["register_deal", "Registers a deal and sends it to the vendor for review."],
     ["submit_quote", "Sends a quote to the vendor for review."],
-    ["close_deal_won", "Closes a deal as won, telling the vendor or asking it to confirm."],
-    ["update_customers", "Corrects a customer; a partner's change to a customer it shares with the vendor goes to the vendor for review."],
+    ["close_deal_won", "Marks a deal won, or asks the vendor to confirm it, depending on the vendor's closing policy."],
+    ["update_customers", "Corrects a customer; a partner's change goes to the vendor for review when the vendor or another partner has a contact at that customer."],
   ]],
   ["Publish or release", [
     ["publish_incentive_program", "Takes an incentive program live and enrols every partner eligible for it."],
     ["add_product", "Adds a product to the vendor's catalogue, its first version released."],
   ]],
   ["Delete, withdraw or cancel", [
-    ["delete_customer_contacts", "Deletes contacts the caller recorded at a customer. A partner deleting its last contact at a customer loses access to that customer."],
-    ["commit_quote", "Accepts an approved quote, and deletes the deal's other draft quotes."],
+    ["delete_customer_contacts", "Deletes contacts the caller's organisation owns at a customer. A partner deleting its last contact at a customer loses access to that customer."],
+    ["commit_quote", "Accepts an approved quote, which can notify the vendor, and deletes the deal's other draft quotes."],
     ["withdraw_deal", "Withdraws one of the partner organisation's deals, and deletes its draft quotes."],
     ["change_deal", "Changes a deal, which can remove product lines from it."],
-    ["cancel_signature_request", "Cancels a quote's signature request, so its signers can no longer sign."],
-    ["recheck_signature_request", "Checks where a signature request stands, and can withdraw it after a delivery failure when nobody has signed."],
+    ["cancel_signature_request", "Cancels a quote's signature request, so its signers can no longer sign. Can notify the sender of an outcome the signing service had recorded."],
+    ["recheck_signature_request", "Checks where a signature request stands, notifying the sender of a newly recorded outcome, and can withdraw it after a delivery failure when nobody has signed."],
     ["withdraw_deal_close", "Withdraws a partner's request to close a deal as won."],
     ["withdraw_customer_change_request", "Withdraws a partner's change request on a customer."],
   ]],
@@ -58,7 +58,6 @@ const CONSEQUENTIAL = [
     ["assign_product", "Lets partner organisations sell a product, and enrols them in the active incentive programs that cover it."],
     ["invite_partner", "Invites a company to become a partner of the workspace."],
     ["record_customers", "Records customers; a partner recording one gets access to it."],
-    ["record_customer_contacts", "Records contacts at customers; a partner recording one gets access to it."],
     ["record_deal_customer", "Records a deal's customer, giving the partner access to that customer."],
     ["change_quote_signers", "Changes who will be asked to sign an approved quote, including removing or replacing signers."],
   ]],
@@ -95,7 +94,7 @@ every permission it needs. Each call is still checked against your current membe
 These do more than read: they email or notify people, release or publish something, delete or withdraw something, change who can see or do
 what, or decide on someone else's work. Each needs a write permission you approved and a role that allows it.
 
-Decisions, closes, withdrawals, product assignments and program enrolments also notify the people they concern, in Partner+ and, depending
+Decisions, closes, most withdrawals, product assignments and program enrolments can also notify the people they concern, in Partner+ and, depending
 on each person's notification settings, by email. No tool makes payments; closing a deal as won (\`close_deal_won\`, or the vendor's
 \`confirm_deal_close\`) can award incentive credits the partner earned, added to its credit balance.
 
