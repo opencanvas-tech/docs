@@ -28,6 +28,41 @@ const titleOf = (tool) => {
 };
 const cell = (text) => String(text).replace(/\|/g, "\\|");
 
+// The tools that send, publish, delete or change access, or decide on someone else's work, each in plain words: what a reviewer of a
+// connector, and a person approving one, most need to know. Every name must be a tool in the snapshot.
+const CONSEQUENTIAL = [
+  ["Send", [
+    ["send_quote_for_signature", "Emails each signer it names a link to sign an approved quote."],
+    ["correct_signature_signer", "Has the signing service ask a signer again, at a corrected email address."],
+    ["invite_partner", "Emails an invitation to a partner company."],
+  ]],
+  ["Publish", [
+    ["publish_incentive_program", "Takes an incentive program live and enrols every partner eligible for it."],
+  ]],
+  ["Delete, withdraw or cancel", [
+    ["delete_customer_contacts", "Deletes the vendor's own contacts at a customer."],
+    ["cancel_signature_request", "Cancels a quote's signature request, so its signers can no longer sign."],
+    ["withdraw_deal", "Withdraws one of the partner organisation's deals."],
+    ["withdraw_deal_close", "Withdraws a partner's request to close a deal as won."],
+    ["withdraw_customer_change_request", "Withdraws a partner's change request on a customer."],
+  ]],
+  ["Change access", [
+    ["assign_product", "Lets partner organisations sell a product, and enrols them in the active incentive programs that cover it."],
+    ["invite_partner", "Invites a company to become a partner of the workspace."],
+  ]],
+  ["Approve or reject", [
+    ["review_deal", "Approves or rejects a partner's submitted deal."],
+    ["review_quote", "Approves or rejects a partner's submitted quote."],
+    ["decide_customer_change_request", "Approves or rejects a partner's change to a customer record."],
+    ["confirm_deal_close", "Confirms a partner's close won."],
+    ["return_deal_close", "Returns a partner's close won, leaving the deal open."],
+    ["lose_deal_close", "Turns down a partner's close won and marks the deal lost."],
+  ]],
+];
+const known = new Set(tools.map((tool) => tool.name));
+const missing = CONSEQUENTIAL.flatMap(([, rows]) => rows.map(([name]) => name)).filter((name) => !known.has(name));
+if (missing.length > 0) throw new Error(`not tools of the snapshot: ${missing.join(", ")}`);
+
 const grouped = new Set(GROUPS.flatMap(([, families]) => families));
 const ungrouped = tools.filter((tool) => !grouped.has(family(tool)));
 if (ungrouped.length > 0) throw new Error(`no group for: ${ungrouped.map((tool) => tool.name).join(", ")}`);
@@ -43,11 +78,22 @@ The server offers ${tools.length} tools. A client is offered a tool for the side
 **Partner** tools for a partner organisation's people, tools for both as whichever you are in the workspace named) when the connection holds
 every permission it needs. Each call is still checked against your current membership, role and plan, as in the app.
 
+## Tools that send, publish, delete or change access
+
+These act beyond reading or recording: they email people, make something visible to partners, remove or withdraw something, change who
+can do what, or decide on someone else's work. Each needs a write permission you approved and a role that allows it. No tool makes payments.
+
 `;
+for (const [label, rows] of CONSEQUENTIAL) {
+  md += `**${label}**\n\n| Tool | What it does |\n| --- | --- |\n`;
+  for (const [name, what] of rows) md += `| \`${name}\` | ${cell(what)} |\n`;
+  md += "\n";
+}
+md += `## All tools\n\n`;
 for (const [label, families] of GROUPS) {
   const inGroup = tools.filter((tool) => families.includes(family(tool)));
   if (inGroup.length === 0) continue;
-  md += `## ${label}\n\n| Tool | For | What it does | Permissions |\n| --- | --- | --- | --- |\n`;
+  md += `### ${label}\n\n| Tool | For | What it does | Permissions |\n| --- | --- | --- | --- |\n`;
   for (const tool of inGroup) {
     md += `| \`${tool.name}\` | ${WHO[tool.capacity] ?? tool.capacity} | ${cell(titleOf(tool))} | ${tool.scopes.map((s) => `\`${s}\``).join(", ")} |\n`;
   }
